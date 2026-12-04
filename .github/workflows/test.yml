@@ -1,0 +1,16 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate POSTS.json
+        run: |
+          mkdir -p out
+          MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+          test -f out/POSTS.json
+          diff POSTS.json out/POSTS.json
